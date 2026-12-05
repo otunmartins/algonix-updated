@@ -153,8 +153,16 @@ broken thing.
 
 1. **Create the project.** In Vercel, *Add New → Project*, import
    `otunmartins/algonix-updated`. Framework preset should detect **Next.js**;
-   leave build command and output directory alone — `vercel.json` already sets
-   `npm run build` and `out`. Do not deploy yet if prompted.
+   leave the build settings alone — `vercel.json` sets the build command to
+   `npm run build` so the image pipeline runs before the export.
+
+   Leave **Output Directory** empty. It is tempting to set it to `out`, since
+   that is where the export lands, but with the Next.js preset Vercel's own
+   builder reads `distDir` (`.next`) and looks there for
+   `routes-manifest.json`. Pointing it at `out` makes the deploy fail with
+   *"The file /vercel/path0/out/routes-manifest.json couldn't be found"* even
+   though the build itself succeeded. `next build` writes both `.next/` and
+   `out/`, and the preset handles `output: 'export'` on its own.
 
 2. **Attach the domain.** Production is `algonix.co.uk`. Add both
    `algonix.co.uk` and `www.algonix.co.uk` under *Project Settings → Domains*.
