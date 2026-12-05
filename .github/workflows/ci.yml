@@ -88,7 +88,12 @@ jobs:
   deploy:
     name: Deploy to production
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Pushes to main deploy automatically; workflow_dispatch allows a manual
+    # production deploy (re-running after adding secrets, say). Pull requests
+    # never reach here — they get Vercel preview URLs instead.
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
