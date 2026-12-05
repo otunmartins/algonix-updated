@@ -1,0 +1,308 @@
+{
+  "hero": {
+    "width": 1254,
+    "height": 1254,
+    "aspectRatio": 1,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/hero-480.avif 480w, /img/hero-720.avif 720w, /img/hero-960.avif 960w, /img/hero-1254.avif 1254w",
+        "fallback": "/img/hero-1254.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/hero-480.webp 480w, /img/hero-720.webp 720w, /img/hero-960.webp 960w, /img/hero-1254.webp 1254w",
+        "fallback": "/img/hero-1254.webp"
+      }
+    }
+  },
+  "poly": {
+    "width": 1254,
+    "height": 1254,
+    "aspectRatio": 1,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/poly-400.avif 400w, /img/poly-610.avif 610w, /img/poly-820.avif 820w, /img/poly-1220.avif 1220w",
+        "fallback": "/img/poly-1220.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/poly-400.webp 400w, /img/poly-610.webp 610w, /img/poly-820.webp 820w, /img/poly-1220.webp 1220w",
+        "fallback": "/img/poly-1220.webp"
+      }
+    }
+  },
+  "vax": {
+    "width": 1536,
+    "height": 1024,
+    "aspectRatio": 1.5,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/vax-390.avif 390w, /img/vax-640.avif 640w, /img/vax-900.avif 900w, /img/vax-1200.avif 1200w",
+        "fallback": "/img/vax-1200.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/vax-390.webp 390w, /img/vax-640.webp 640w, /img/vax-900.webp 900w, /img/vax-1200.webp 1200w",
+        "fallback": "/img/vax-1200.webp"
+      }
+    }
+  },
+  "desk": {
+    "width": 2172,
+    "height": 724,
+    "aspectRatio": 3,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/desk-640.avif 640w, /img/desk-960.avif 960w, /img/desk-1280.avif 1280w, /img/desk-1920.avif 1920w, /img/desk-2172.avif 2172w",
+        "fallback": "/img/desk-2172.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/desk-640.webp 640w, /img/desk-960.webp 960w, /img/desk-1280.webp 1280w, /img/desk-1920.webp 1920w, /img/desk-2172.webp 2172w",
+        "fallback": "/img/desk-2172.webp"
+      }
+    }
+  },
+  "strata": {
+    "width": 1600,
+    "height": 533,
+    "aspectRatio": 3.0019,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/strata-320.avif 320w, /img/strata-640.avif 640w, /img/strata-960.avif 960w, /img/strata-1280.avif 1280w",
+        "fallback": "/img/strata-1280.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/strata-320.webp 320w, /img/strata-640.webp 640w, /img/strata-960.webp 960w, /img/strata-1280.webp 1280w",
+        "fallback": "/img/strata-1280.webp"
+      }
+    }
+  },
+  "linker": {
+    "width": 1600,
+    "height": 533,
+    "aspectRatio": 3.0019,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/linker-320.avif 320w, /img/linker-640.avif 640w, /img/linker-960.avif 960w, /img/linker-1280.avif 1280w",
+        "fallback": "/img/linker-1280.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/linker-320.webp 320w, /img/linker-640.webp 640w, /img/linker-960.webp 960w, /img/linker-1280.webp 1280w",
+        "fallback": "/img/linker-1280.webp"
+      }
+    }
+  },
+  "insulin": {
+    "width": 1600,
+    "height": 533,
+    "aspectRatio": 3.0019,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/insulin-320.avif 320w, /img/insulin-640.avif 640w, /img/insulin-960.avif 960w, /img/insulin-1280.avif 1280w",
+        "fallback": "/img/insulin-1280.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/insulin-320.webp 320w, /img/insulin-640.webp 640w, /img/insulin-960.webp 960w, /img/insulin-1280.webp 1280w",
+        "fallback": "/img/insulin-1280.webp"
+      }
+    }
+  },
+  "pk": {
+    "width": 1600,
+    "height": 533,
+    "aspectRatio": 3.0019,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/pk-320.avif 320w, /img/pk-640.avif 640w, /img/pk-960.avif 960w, /img/pk-1280.avif 1280w",
+        "fallback": "/img/pk-1280.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/pk-320.webp 320w, /img/pk-640.webp 640w, /img/pk-960.webp 960w, /img/pk-1280.webp 1280w",
+        "fallback": "/img/pk-1280.webp"
+      }
+    }
+  },
+  "assay": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/assay-240.avif 240w, /img/assay-400.avif 400w, /img/assay-560.avif 560w, /img/assay-800.avif 800w",
+        "fallback": "/img/assay-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/assay-240.webp 240w, /img/assay-400.webp 400w, /img/assay-560.webp 560w, /img/assay-800.webp 800w",
+        "fallback": "/img/assay-800.webp"
+      }
+    }
+  },
+  "team": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/team-240.avif 240w, /img/team-400.avif 400w, /img/team-560.avif 560w, /img/team-800.avif 800w",
+        "fallback": "/img/team-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/team-240.webp 240w, /img/team-400.webp 400w, /img/team-560.webp 560w, /img/team-800.webp 800w",
+        "fallback": "/img/team-800.webp"
+      }
+    }
+  },
+  "ribbon": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/ribbon-240.avif 240w, /img/ribbon-400.avif 400w, /img/ribbon-560.avif 560w, /img/ribbon-800.avif 800w",
+        "fallback": "/img/ribbon-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/ribbon-240.webp 240w, /img/ribbon-400.webp 400w, /img/ribbon-560.webp 560w, /img/ribbon-800.webp 800w",
+        "fallback": "/img/ribbon-800.webp"
+      }
+    }
+  },
+  "scope": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/scope-240.avif 240w, /img/scope-400.avif 400w, /img/scope-560.avif 560w, /img/scope-800.avif 800w",
+        "fallback": "/img/scope-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/scope-240.webp 240w, /img/scope-400.webp 400w, /img/scope-560.webp 560w, /img/scope-800.webp 800w",
+        "fallback": "/img/scope-800.webp"
+      }
+    }
+  },
+  "home": {
+    "width": 1254,
+    "height": 1254,
+    "aspectRatio": 1,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/home-240.avif 240w, /img/home-400.avif 400w, /img/home-560.avif 560w, /img/home-800.avif 800w",
+        "fallback": "/img/home-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/home-240.webp 240w, /img/home-400.webp 400w, /img/home-560.webp 560w, /img/home-800.webp 800w",
+        "fallback": "/img/home-800.webp"
+      }
+    }
+  },
+  "pharmacy": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/pharmacy-240.avif 240w, /img/pharmacy-400.avif 400w, /img/pharmacy-560.avif 560w, /img/pharmacy-800.avif 800w",
+        "fallback": "/img/pharmacy-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/pharmacy-240.webp 240w, /img/pharmacy-400.webp 400w, /img/pharmacy-560.webp 560w, /img/pharmacy-800.webp 800w",
+        "fallback": "/img/pharmacy-800.webp"
+      }
+    }
+  },
+  "mesh": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/mesh-240.avif 240w, /img/mesh-400.avif 400w, /img/mesh-560.avif 560w, /img/mesh-800.avif 800w",
+        "fallback": "/img/mesh-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/mesh-240.webp 240w, /img/mesh-400.webp 400w, /img/mesh-560.webp 560w, /img/mesh-800.webp 800w",
+        "fallback": "/img/mesh-800.webp"
+      }
+    }
+  },
+  "family": {
+    "width": 1100,
+    "height": 825,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/family-240.avif 240w, /img/family-400.avif 400w, /img/family-560.avif 560w, /img/family-800.avif 800w",
+        "fallback": "/img/family-800.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/family-240.webp 240w, /img/family-400.webp 400w, /img/family-560.webp 560w, /img/family-800.webp 800w",
+        "fallback": "/img/family-800.webp"
+      }
+    }
+  },
+  "edin": {
+    "width": 1536,
+    "height": 1024,
+    "aspectRatio": 1.5,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/edin-640.avif 640w, /img/edin-960.avif 960w, /img/edin-1280.avif 1280w, /img/edin-1536.avif 1536w",
+        "fallback": "/img/edin-1536.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/edin-640.webp 640w, /img/edin-960.webp 960w, /img/edin-1280.webp 1280w, /img/edin-1536.webp 1536w",
+        "fallback": "/img/edin-1536.webp"
+      }
+    }
+  },
+  "partners": {
+    "width": 1448,
+    "height": 1086,
+    "aspectRatio": 1.3333,
+    "sources": {
+      "avif": {
+        "type": "image/avif",
+        "srcSet": "/img/partners-420.avif 420w, /img/partners-680.avif 680w, /img/partners-1000.avif 1000w, /img/partners-1340.avif 1340w",
+        "fallback": "/img/partners-1340.avif"
+      },
+      "webp": {
+        "type": "image/webp",
+        "srcSet": "/img/partners-420.webp 420w, /img/partners-680.webp 680w, /img/partners-1000.webp 1000w, /img/partners-1340.webp 1340w",
+        "fallback": "/img/partners-1340.webp"
+      }
+    }
+  }
+}

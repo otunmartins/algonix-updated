@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Algonix AI — tokens, reset and shared primitives
+   Palette sampled directly from algonix-design/reference/*.png
+   ========================================================================== */
+
+/* --- Self-hosted Open Sans -------------------------------------------------
+   v44 ships as a variable font, so one file per subset covers 300/400/600.
+   Two requests, 83 KB total, instead of six static cuts.                     */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/open-sans-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/open-sans-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+:root {
+  /* Palette */
+  --navy: #111c46;
+  --blue: #283fe4;
+  --blue-hover: #1c2fba;
+  --lime: #dbfb64;
+  --lime-hover: #cdf23d;
+  --lavender: #edf0ff;
+  --white: #fff;
+  --ink: #384462;
+  --ink-muted: #5b6687;
+  --code-bg: #233360;
+  --rule: #d3ddf4;
+  --rule-on-blue: rgb(255 255 255 / 0.28);
+  --rule-on-navy: rgb(255 255 255 / 0.18);
+  --ink-on-blue: rgb(255 255 255 / 0.88);
+  --ink-on-navy: rgb(255 255 255 / 0.82);
+
+  /* Fluid type — clamp(min, preferred, max), 360px → 1440px viewport */
+  --fs-eyebrow: 0.75rem;
+  --fs-small: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.22vw, 1.0625rem);
+  --fs-lead: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --fs-h4: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.56vw, 1.625rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.78vw, 3rem);
+  --fs-h1: clamp(2.25rem, 1.55rem + 3.1vw, 4rem);
+  --fs-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --fs-stat: clamp(2.75rem, 1.9rem + 3.8vw, 4.5rem);
+
+  --lh-tight: 1.1;
+  --lh-heading: 1.18;
+  --lh-body: 1.62;
+
+  /* Spacing */
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 5rem);
+  --section-y: clamp(3.5rem, 2.4rem + 4.6vw, 7rem);
+  --max-w: 1280px;
+
+  --radius-pill: 999px;
+  --radius-card: 2px;
+
+  --focus: 0 0 0 3px var(--white), 0 0 0 6px var(--blue);
+  --focus-on-dark: 0 0 0 3px var(--navy), 0 0 0 6px var(--lime);
+}
+
+/* --- Reset ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Keep anchored sections clear of the sticky header. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    system-ui, sans-serif;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Belt and braces against sideways scroll on narrow screens. */
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.on-blue :focus-visible {
+  box-shadow: var(--focus-on-dark);
+}
+
+/* --- Layout primitives ---------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--lavender {
+  background: var(--lavender);
+}
+.section--blue {
+  background: var(--blue);
+  color: var(--ink-on-blue);
+}
+.section--navy {
+  background: var(--navy);
+  color: var(--ink-on-navy);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -120%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+  transition: translate 0.18s ease;
+}
+.skip-link:focus-visible {
+  translate: -50% 0;
+}
+
+/* --- Typography primitives ------------------------------------------------ */
+.eyebrow {
+  margin: 0 0 clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+  color: var(--blue);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.on-blue .eyebrow,
+.on-dark .eyebrow {
+  color: var(--lime);
+}
+
+.h1 {
+  color: var(--navy);
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+.h2 {
+  color: var(--navy);
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.015em;
+}
+.h3 {
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.h4 {
+  color: var(--navy);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.on-blue .h1,
+.on-blue .h2,
+.on-blue .h3,
+.on-blue .h4,
+.on-dark .h1,
+.on-dark .h2,
+.on-dark .h3,
+.on-dark .h4 {
+  color: var(--white);
+}
+
+.accent {
+  color: var(--blue);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+/* Keep measure comfortable without hard-wrapping on small screens. */
+.measure {
+  max-width: 34rem;
+}
+.measure-wide {
+  max-width: 46rem;
+}
+
+.caption {
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.on-blue .caption,
+.on-dark .caption {
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* --- Buttons and links ---------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn--primary {
+  background: var(--blue);
+  color: var(--white);
+}
+.btn--primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn--navy:hover {
+  background: #1d2b60;
+}
+
+.btn--lime {
+  background: var(--lime);
+  color: var(--navy);
+}
+.btn--lime:hover {
+  background: var(--lime-hover);
+}
+
+/* Underlined text link, as used throughout the mockup. */
+.link {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.link:hover {
+  text-decoration-thickness: 2.5px;
+}
+.on-blue .link,
+.on-dark .link {
+  color: var(--lime);
+}
+.link--navy {
+  color: var(--navy);
+}
+
+/* Hairline above a column of text, repeated across several sections. */
+.ruled {
+  padding-top: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  border-top: 1px solid var(--rule);
+}
+.on-blue .ruled {
+  border-top-color: var(--rule-on-blue);
+}
+.on-dark .ruled {
+  border-top-color: var(--rule-on-navy);
+}
+
+/* --- Shared grids --------------------------------------------------------- */
+.cols-3 {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 48rem) {
+  .cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Grid and flex items default to `min-width: auto`, i.e. their min-content
+   width. A long unbroken command line or a wide <img> then pushes the track
+   wider than the container and the page scrolls sideways. Opting every layout
+   child down to 0 lets the track shrink and keeps the clipping/scrolling to
+   the element that asked for it (the code block, the marquee). */
+.cols-3 > *,
+.hero > *,
+.flagship__grid > *,
+.goal > *,
+.access__grid > *,
+.panel > *,
+.platforms__grid > *,
+.mission__split > *,
+.news__grid > *,
+.news__list > *,
+.collab > *,
+.footer__row > * {
+  min-width: 0;
+}
+
+/* Covers its box; object-position is tuned per image where faces sit off-centre. */
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

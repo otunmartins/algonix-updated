@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Internal design kit: reference mockups, the homepage PDF and the mission
+# video. Not needed to build — scripts/build-images.mjs only reads
+# algonix-design/assets/ — and this repo is public.
+algonix-design/reference/
