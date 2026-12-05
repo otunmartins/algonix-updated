@@ -153,16 +153,13 @@ broken thing.
 
 1. **Create the project.** In Vercel, *Add New → Project*, import
    `otunmartins/algonix-updated`. Framework preset should detect **Next.js**;
-   leave the build settings alone — `vercel.json` sets the build command to
-   `npm run build` so the image pipeline runs before the export.
+   `vercel.json` sets everything that matters: **Framework Preset** `Other`
+   (`"framework": null`), build command `npm run build`, output directory
+   `out`.
 
-   Leave **Output Directory** empty. It is tempting to set it to `out`, since
-   that is where the export lands, but with the Next.js preset Vercel's own
-   builder reads `distDir` (`.next`) and looks there for
-   `routes-manifest.json`. Pointing it at `out` makes the deploy fail with
-   *"The file /vercel/path0/out/routes-manifest.json couldn't be found"* even
-   though the build itself succeeded. `next build` writes both `.next/` and
-   `out/`, and the preset handles `output: 'export'` on its own.
+   **This is deployed as a plain static site, not as a Next.js project** —
+   see *Why the framework preset is "Other"* below. If the dashboard shows
+   Next.js as the preset, `vercel.json` overrides it.
 
 2. **Attach the domain.** Production is `algonix.co.uk`. Add both
    `algonix.co.uk` and `www.algonix.co.uk` under *Project Settings → Domains*.
@@ -250,3 +247,36 @@ from that project first — a domain can only be attached to one at a time.
 > which is the address every enquiry link on the site points to. The apex
 > `A` + `www` `CNAME` setup already in place is the correct approach and
 > leaves email untouched.
+
+### Why the framework preset is "Other"
+
+`vercel.json` sets `"framework": null` and `"outputDirectory": "out"`, so
+Vercel runs `npm run build` and then serves `out/` as plain files. It does
+*not* use Vercel's Next.js builder.
+
+That builder expects a Next.js *application*: it reads `distDir` (`.next`)
+and requires `routes-manifest.json` to wire up routing, middleware,
+server-rendered pages and ISR. This site has none of those —
+`next.config.ts` sets `output: 'export'`, so the build result is a directory
+of HTML, CSS, JS and images. Routing is "serve the file at that path".
+
+With the Next.js preset, every deploy failed at packaging, after an
+otherwise successful build:
+
+```
+Error: [NEXT_NO_ROUTES_MANIFEST] The file
+"/vercel/path0/out/routes-manifest.json" couldn't be found.
+```
+
+The preset was looking for an application manifest inside a static export.
+Pointing it at `.next` instead would have satisfied it, but that only works
+while nothing overrides the output directory — and a value typed into the
+dashboard beats an omitted key in `vercel.json`. Declaring the project as
+what it actually is removes the whole class of problem: `out` becomes the
+correct output directory from both sources, and no manifest is ever needed.
+
+This costs nothing, because the export depends on no Vercel-specific
+behaviour. `npm run verify` already proves it: all 57 checks run against
+`npx serve out`, a plain static file server, which is exactly what Vercel
+now does. `404.html` is served for unmatched paths, and the caching and
+security headers in `vercel.json` apply either way.
