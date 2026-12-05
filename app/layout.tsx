@@ -12,15 +12,41 @@ const HERO = images.hero
 const HERO_AVIF = HERO.sources.avif
 const HERO_SOCIAL = HERO.sources.webp.fallback
 
+const DEFAULT_SITE_URL = 'https://algonix.co.uk'
+
 /**
  * Absolute base for Open Graph / Twitter image URLs.
  *
- * The production hostname is algonix.co.uk, which is the default below, so no
- * configuration is needed for a production deploy. Override at build time with
- * NEXT_PUBLIC_SITE_URL only to make social previews resolve somewhere else —
- * a Vercel preview deployment, say, or the *.vercel.app URL.
+ * Production is algonix.co.uk, which is the default, so a production deploy
+ * needs no configuration. Set NEXT_PUBLIC_SITE_URL only to point social
+ * previews somewhere else — a Vercel preview deployment, say.
+ *
+ * This is deliberately forgiving. `metadataBase` requires a fully qualified
+ * URL, and `new URL('')` throws ERR_INVALID_URL during "collect page data",
+ * which fails the entire build. An empty value is very easy to save in a
+ * hosting dashboard, and `??` does not catch `''` — only null and undefined —
+ * so a blank field would otherwise take the build down. A scheme-less value
+ * like "algonix.co.uk" throws the same way. Both are repaired here instead,
+ * with a warning in the build log.
  */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://algonix.co.uk'
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  if (!raw) return DEFAULT_SITE_URL
+
+  const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+  try {
+    return new URL(candidate).origin
+  } catch {
+    console.warn(
+      `[metadata] NEXT_PUBLIC_SITE_URL is not a usable URL (${JSON.stringify(
+        raw,
+      )}); falling back to ${DEFAULT_SITE_URL}`,
+    )
+    return DEFAULT_SITE_URL
+  }
+}
+
+const SITE_URL = resolveSiteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

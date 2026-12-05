@@ -151,7 +151,13 @@ broken thing.
 
    No environment variable is required: `app/layout.tsx` already defaults
    `SITE_URL` to `https://algonix.co.uk`. Set `NEXT_PUBLIC_SITE_URL` only to
-   point social previews somewhere else, such as a preview deployment.
+   point social previews somewhere else, such as a preview deployment —
+   and if you do not need it, leave it out rather than adding it blank.
+
+   An empty, whitespace-only or scheme-less value used to fail the build:
+   `metadataBase` needs a fully qualified URL and `new URL('')` throws
+   `ERR_INVALID_URL` while collecting page data. `resolveSiteUrl()` in
+   `app/layout.tsx` now repairs all three and warns in the build log instead.
 
 3. **Create a token.** Vercel → *Settings → Tokens* → create one scoped to
    this project. Copy it once; it is not shown again.
