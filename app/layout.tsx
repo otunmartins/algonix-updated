@@ -14,8 +14,11 @@ const HERO_SOCIAL = HERO.sources.webp.fallback
 
 /**
  * Absolute base for Open Graph / Twitter image URLs.
- * Override at build time with NEXT_PUBLIC_SITE_URL once the final hostname is
- * known (e.g. the DigitalOcean app URL before the domain is pointed over).
+ *
+ * The production hostname is algonix.co.uk, which is the default below, so no
+ * configuration is needed for a production deploy. Override at build time with
+ * NEXT_PUBLIC_SITE_URL only to make social previews resolve somewhere else —
+ * a Vercel preview deployment, say, or the *.vercel.app URL.
  */
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://algonix.co.uk'
 

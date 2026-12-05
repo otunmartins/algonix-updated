@@ -144,11 +144,14 @@ broken thing.
    leave build command and output directory alone — `vercel.json` already sets
    `npm run build` and `out`. Do not deploy yet if prompted.
 
-2. **Set the environment variable.** Add `NEXT_PUBLIC_SITE_URL` for the
-   Production environment, set to the final public URL (including the
-   temporary `*.vercel.app` one if the domain is not pointed yet). It only
-   sets the absolute base for Open Graph and Twitter image URLs, and defaults
-   to `https://algonix.co.uk`.
+2. **Attach the domain.** Production is `algonix.co.uk`. Add both
+   `algonix.co.uk` and `www.algonix.co.uk` under *Project Settings → Domains*.
+   See **Domain and DNS** below — the DNS records already exist, so there is
+   nothing to change at the registrar.
+
+   No environment variable is required: `app/layout.tsx` already defaults
+   `SITE_URL` to `https://algonix.co.uk`. Set `NEXT_PUBLIC_SITE_URL` only to
+   point social previews somewhere else, such as a preview deployment.
 
 3. **Create a token.** Vercel → *Settings → Tokens* → create one scoped to
    this project. Copy it once; it is not shown again.
@@ -193,3 +196,31 @@ browsers for as long as it was set.
 `next.config.ts` stays the single source of truth for routing: it sets
 `trailingSlash: true`, so `vercel.json` deliberately does not set `cleanUrls`
 or `trailingSlash`, which would fight the export.
+
+### Domain and DNS
+
+Production is **algonix.co.uk**. The DNS is already pointed at Vercel, so no
+registrar changes are needed — as observed on 2026-12-05:
+
+| Record | Value | Meaning |
+| --- | --- | --- |
+| `NS` | `ns09`/`ns10.domaincontrol.com` | DNS is hosted at GoDaddy |
+| `A` (apex) | `216.198.79.1` | Vercel's anycast address |
+| `CNAME` `www` | `ce643175aa8fadcf.vercel-dns-017.com` | Vercel per-domain target |
+| `MX` | `algonix-co-uk.mail.protection.outlook.com` | email is on Microsoft 365 |
+
+`https://algonix.co.uk` currently returns Vercel's `DEPLOYMENT_NOT_FOUND`
+404: the records point at Vercel and the domain is already claimed by a Vercel
+project, but nothing is deployed behind it. Attaching it to this project and
+shipping a production deployment is what makes it serve the site.
+
+If Vercel reports the domain is already in use by another project, remove it
+from that project first — a domain can only be attached to one at a time.
+
+> **Do not switch to Vercel's nameservers.** The `MX` record above routes
+> `martins@algonix.co.uk` to Microsoft 365, and its `SPF`/`DKIM` records live
+> at GoDaddy alongside it. Moving the nameservers to Vercel without
+> recreating all of them first would silently stop mail to that address —
+> which is the address every enquiry link on the site points to. The apex
+> `A` + `www` `CNAME` setup already in place is the correct approach and
+> leaves email untouched.
