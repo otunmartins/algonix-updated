@@ -118,6 +118,18 @@ downloaded when the pinned Playwright version changes.
 with the Vercel CLI and deploys to production with `--prebuilt`, so the
 artifact that ships is built from the exact commit that just passed.
 
+> ### ⚠ The gate is temporarily OFF
+>
+> `vercel.json` currently has `git.deploymentEnabled.main: **true**`, so
+> Vercel deploys every push to `main` itself, without waiting for the verify
+> suite. This was switched on deliberately to get the site live before the
+> Vercel secrets existed, because Vercel's *Redeploy* button always rebuilds
+> its original commit and so could never pick up the fix in `35d27e1`.
+>
+> **Set it back to `false` once `VERCEL_TOKEN`, `VERCEL_ORG_ID` and
+> `VERCEL_PROJECT_ID` are in the repository secrets.** Until then the 57
+> checks are advisory on `main` and a broken commit can reach production.
+
 ### Why deploys do not come from Vercel's Git integration
 
 Vercel's Git integration deploys as soon as it sees a push; it does not wait
