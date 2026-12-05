@@ -1,0 +1,125 @@
+name: CI
+
+# Every push and every pull request runs the full gate: types, a real
+# production build, and the 57-check Playwright suite in scripts/verify.mjs
+# against the actual static export in out/.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Types, build & browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Keyed on the lockfile so the browser download is skipped unless the
+      # pinned Playwright version actually changes.
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      # System libs are outside the cached directory, so they are needed even
+      # on a cache hit.
+      - name: Install Chromium system dependencies
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      # Generates the responsive image ladder, then exports to out/.
+      # Needs algonix-design/assets/ which is committed; only
+      # algonix-design/reference/ is excluded from the repo.
+      - name: Build
+        run: npm run build
+
+      - name: Serve the export and verify
+        run: |
+          npx --yes serve out -l 4178 &
+          for i in $(seq 1 60); do
+            if curl -fsS -o /dev/null http://localhost:4178/; then
+              echo "export is being served"
+              break
+            fi
+            sleep 1
+            if [ "$i" -eq 60 ]; then
+              echo "::error::out/ never came up on port 4178"
+              exit 1
+            fi
+          done
+          npm run verify
+
+      - name: Upload the built site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ github.sha }}
+          path: out/
+          retention-days: 7
+
+  # Production ships only from here, and only after `verify` is green.
+  # Vercel's own Git integration is switched off for main in vercel.json
+  # ("git.deploymentEnabled"), so this job is the single path to production.
+  # Branches and pull requests still get instant preview URLs from Vercel.
+  deploy:
+    name: Deploy to production
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@68.6.0
+
+      - name: Pull production project settings
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      # Built here rather than on Vercel so the artifact that ships is built
+      # from the exact commit `verify` just passed.
+      - name: Build
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"

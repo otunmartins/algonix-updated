@@ -96,25 +96,100 @@ contents verbatim), gallery direction, cycle length, real movement,
 pause/resume, the reduced-motion fallback, every external and in-page link,
 heading order and image alt text. It exits non-zero on any failure.
 
-## Deploying — DigitalOcean App Platform
+CI runs exactly this on every push and pull request, so the suite is a gate
+rather than something to remember.
 
-Create a **Static Site** resource (not a Web Service — there is no server).
+## CI/CD
 
-| Setting | Value |
-| --- | --- |
-| Resource type | Static Site |
-| Build command | `npm run build` |
-| Output directory | `out` |
-| Index document | `index.html` |
-| Error document | `404.html` |
-| Node version | 20 or newer (built on 24) |
-| Environment variable | `NEXT_PUBLIC_SITE_URL` — the final public URL |
+`.github/workflows/ci.yml` has two jobs.
 
-`NEXT_PUBLIC_SITE_URL` only sets the absolute base for the Open Graph and
-Twitter image URLs. It defaults to `https://algonix.co.uk`; set it to the real
-hostname (including the temporary `*.ondigitalocean.app` one, if the domain is
-not pointed yet) so social previews resolve.
+**`verify`** — runs on every push and every pull request:
 
-The build needs `algonix-design/assets/` present in the repo, since images are
-generated at build time. If those stay out of version control, run
-`npm run build` locally and deploy `out/` instead.
+1. `npm ci`
+2. `npm run typecheck`
+3. `npm run build` (images, then the static export)
+4. serves `out/` on port 4178 and runs the 57 checks in `scripts/verify.mjs`
+
+It uploads `out/` as a build artifact (7-day retention) so a failing run can
+be inspected. Chromium is cached on the lockfile hash, so the browser is only
+downloaded when the pinned Playwright version changes.
+
+**`deploy`** — `needs: verify`, and runs only on a push to `main`. It builds
+with the Vercel CLI and deploys to production with `--prebuilt`, so the
+artifact that ships is built from the exact commit that just passed.
+
+### Why deploys do not come from Vercel's Git integration
+
+Vercel's Git integration deploys as soon as it sees a push; it does not wait
+for GitHub Actions. That would make the verify suite advisory — a broken
+gallery or a dead link would reach production and only fail CI afterwards.
+
+So `vercel.json` sets:
+
+```json
+"git": { "deploymentEnabled": { "main": false } }
+```
+
+Vercel therefore ignores pushes to `main`, and the `deploy` job is the only
+path to production. Every other branch still auto-deploys a preview URL the
+moment it is pushed, which is what previews are for — you want to see the
+broken thing.
+
+## Deploying — Vercel
+
+### One-time setup
+
+1. **Create the project.** In Vercel, *Add New → Project*, import
+   `otunmartins/algonix-updated`. Framework preset should detect **Next.js**;
+   leave build command and output directory alone — `vercel.json` already sets
+   `npm run build` and `out`. Do not deploy yet if prompted.
+
+2. **Set the environment variable.** Add `NEXT_PUBLIC_SITE_URL` for the
+   Production environment, set to the final public URL (including the
+   temporary `*.vercel.app` one if the domain is not pointed yet). It only
+   sets the absolute base for Open Graph and Twitter image URLs, and defaults
+   to `https://algonix.co.uk`.
+
+3. **Create a token.** Vercel → *Settings → Tokens* → create one scoped to
+   this project. Copy it once; it is not shown again.
+
+4. **Collect the two IDs.** Either from Vercel → *Project Settings → General*
+   (Project ID) and *Team Settings* (Team ID), or by running `npx vercel link`
+   locally and reading `.vercel/project.json`.
+
+5. **Add three repository secrets** under *Settings → Secrets and variables →
+   Actions* on GitHub:
+
+   | Secret | Value |
+   | --- | --- |
+   | `VERCEL_TOKEN` | the token from step 3 |
+   | `VERCEL_ORG_ID` | `orgId` — the team ID |
+   | `VERCEL_PROJECT_ID` | `projectId` |
+
+   Or from the CLI:
+
+   ```
+   gh secret set VERCEL_TOKEN --repo otunmartins/algonix-updated
+   gh secret set VERCEL_ORG_ID --repo otunmartins/algonix-updated
+   gh secret set VERCEL_PROJECT_ID --repo otunmartins/algonix-updated
+   ```
+
+`.vercel/` is gitignored — it is local CLI state, and CI gets the same
+information from the secrets above.
+
+### After that
+
+Push to `main`. CI typechecks, builds, runs the browser suite, and only then
+deploys. Push any other branch for a preview URL.
+
+### Caching
+
+`vercel.json` sets long-lived caching on `/_next/static/` (content-hashed, so
+`immutable` is safe) and a week with `stale-while-revalidate` on `/img/`.
+Generated images are named `name-width.avif`, *not* content-hashed, so
+re-cropping reuses the filename — `immutable` there would pin stale images in
+browsers for as long as it was set.
+
+`next.config.ts` stays the single source of truth for routing: it sets
+`trailingSlash: true`, so `vercel.json` deliberately does not set `cleanUrls`
+or `trailingSlash`, which would fight the export.

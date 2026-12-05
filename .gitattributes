@@ -1,0 +1,13 @@
+# CI runs on Linux while development happens on Windows. Normalise to LF in
+# the repo so the Playwright suite and the build see identical bytes in both
+# places and diffs never show whole-file line-ending churn.
+* text=auto eol=lf
+
+# Binary assets: never touch these.
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.avif  binary
+*.woff2 binary
+*.pdf   binary
+*.mp4   binary

@@ -9,3 +9,7 @@ next-env.d.ts
 # video. Not needed to build — scripts/build-images.mjs only reads
 # algonix-design/assets/ — and this repo is public.
 algonix-design/reference/
+
+# Vercel CLI local state (`vercel link`, `vercel pull`). CI gets the same
+# project identifiers from repository secrets instead.
+.vercel/
