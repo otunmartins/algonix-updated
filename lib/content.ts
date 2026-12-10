@@ -99,7 +99,7 @@ export const ACCESS = {
     eyebrow: 'Model Context Protocol',
     title: 'Biologix MCP',
     intro: 'Paste this prompt into Claude Code or Codex to connect to the hosted guest server. No Biologix account or API key is required.',
-    prompt: 'Install Biologix from https://github.com/otunmartins/biologix-platform',
+    prompt: 'Connect this client to the hosted Biologix MCP server using Streamable HTTP and no authentication. Server URL: https://otunmartins--biologix-mcp-guest-serve-guest.us-east.modal.run/mcp',
     remoteHelp: 'If your MCP client asks for a server URL, select Streamable HTTP and paste this address.',
     remoteUrl: 'https://otunmartins--biologix-mcp-guest-serve-guest.us-east.modal.run/mcp',
     localHelp: 'With Git, Bash and Conda installed, run these commands to start the local stdio server. To connect a client, configure it to launch the script from the cloned repository.',
