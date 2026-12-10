@@ -144,7 +144,7 @@ function CopyBlock({ title, text, label }: { title: string; text: string; label:
         <span className="code__label">{title}</span>
         <CopyButton text={text} label={label} />
       </div>
-      <pre className="code__pre" tabIndex={0} aria-label={title}>
+      <pre className="code__pre" tabIndex={0} aria-label={title} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
         <code>{text}</code>
       </pre>
     </div>
@@ -196,7 +196,7 @@ export function Access() {
             <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, paste the URL above and save the connector under any name you like.</p>
             <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Choose any name for the plugin, paste the URL above and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
 
-            <p className="panel__outro"><strong>Coding assistants.</strong> Paste this installation prompt into Claude Code or Codex.</p>
+            <p className="panel__outro">In Claude Code or Codex, paste this prompt into the chat to add the hosted server.</p>
             <CopyBlock title="Claude Code or Codex" text={ACCESS.mcp.prompt} label="Copy prompt" />
 
             <details className="panel__outro">
