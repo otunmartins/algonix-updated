@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Copies the Cursor setup commands. Falls back to a hidden textarea +
+ * Copies the supplied text. Falls back to a hidden textarea +
  * execCommand where the async clipboard API is unavailable (non-secure
  * origins, older Safari), so it still works when `out/` is opened over plain
  * HTTP during review.
@@ -69,9 +69,9 @@ export default function CopyButton({
       {/* Announced to screen readers without moving focus. */}
       <span role="status" aria-live="polite" className="visually-hidden">
         {state === 'copied'
-          ? 'Commands copied to clipboard'
+          ? 'Copied to clipboard'
           : state === 'error'
-            ? 'Could not copy. Select the commands and copy manually.'
+            ? 'Could not copy. Select the text and copy manually.'
             : ''}
       </span>
     </>
