@@ -188,7 +188,7 @@ export function Access() {
 
             <CopyBlock title="Claude Code or Codex" text={ACCESS.mcp.prompt} label="Copy prompt" />
 
-            <p className="panel__outro"><strong>Claude.</strong> Open Connectors and add a custom web connector. Name it Biologix, paste the server URL below, choose No sign-in and enable it in your chat.</p>
+            <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, then paste the server URL below. Save the connector as Biologix and enable it in your chat.</p>
             <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Name it Biologix, paste the same URL and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
             <CopyBlock title="Server URL" text={ACCESS.mcp.remoteUrl} label="Copy URL" />
 
