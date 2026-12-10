@@ -184,13 +184,20 @@ export function Access() {
           <div className="panel panel--mcp on-dark">
             <p className="eyebrow">{ACCESS.mcp.eyebrow}</p>
             <h3 className="h3 panel__title">{ACCESS.mcp.title}</h3>
-            <p className="panel__intro">{ACCESS.mcp.intro}</p>
+            <p className="panel__intro">Copy this server URL to connect Biologix to Claude or ChatGPT.</p>
+            <div className="code">
+              <div className="code__head">
+                <span className="code__label">Hosted MCP server URL</span>
+                <CopyButton text={ACCESS.mcp.remoteUrl} label="Copy URL" />
+              </div>
+              <pre className="code__pre" aria-label="Hosted MCP server URL" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{ACCESS.mcp.remoteUrl}</code></pre>
+            </div>
 
+            <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, paste the URL above and save the connector as Biologix.</p>
+            <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Name it Biologix, paste the URL above and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
+
+            <p className="panel__outro"><strong>Coding assistants.</strong> Paste this installation prompt into Claude Code or Codex.</p>
             <CopyBlock title="Claude Code or Codex" text={ACCESS.mcp.prompt} label="Copy prompt" />
-
-            <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, then paste the server URL below. Save the connector as Biologix and enable it in your chat.</p>
-            <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Name it Biologix, paste the same URL and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
-            <CopyBlock title="Server URL" text={ACCESS.mcp.remoteUrl} label="Copy URL" />
 
             <details className="panel__outro">
               <summary>Run the server locally</summary>
