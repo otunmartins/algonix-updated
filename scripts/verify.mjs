@@ -79,26 +79,25 @@ const browser = await chromium.launch()
   })
   const page = await ctx.newPage()
   await page.goto(URL, { waitUntil: 'networkidle' })
-  const btn = page.locator('.copy-btn')
-  ok((await btn.count()) === 1, 'copy: button present')
+  const btn = page.getByRole('button', { name: 'Copy prompt' })
+  const promptButton = page.locator('.panel--mcp .copy-btn').first()
   ok((await btn.boundingBox()).height >= 44, 'copy: button >= 44px tall')
-  await btn.scrollIntoViewIfNeeded()
   await btn.click()
-  await page.waitForTimeout(400)
-  ok((await btn.textContent()).includes('Copied'), 'copy: label confirms copy')
-  // Windows normalises \n to \r\n on the system clipboard, so compare on
-  // normalised line endings — the page itself always writes \n.
-  const clip = (await page.evaluate(() => navigator.clipboard.readText())).replace(
-    /\r\n/g,
-    '\n',
-  )
+  await page.getByRole('button', { name: 'Copied', exact: true }).waitFor()
+  ok((await promptButton.textContent()).includes('Copied'), 'copy: label confirms copy')
+  const clipboard = () => page.evaluate(() => navigator.clipboard.readText())
+  ok((await clipboard()) === 'Install Biologix from https://github.com/otunmartins/biologix-platform', 'copy: installation prompt')
+  await page.getByRole('button', { name: 'Copy URL' }).click()
+  ok((await clipboard()) === 'https://otunmartins--biologix-mcp-guest-serve-guest.us-east.modal.run/mcp', 'copy: hosted MCP URL')
+  await page.getByText('Run the server locally', { exact: true }).click()
+  await page.getByRole('button', { name: 'Copy commands' }).click()
   const expected = [
     'git clone https://github.com/otunmartins/biologix-platform.git',
     'cd biologix-platform',
     './install',
-    'cp .cursor/mcp.json.example .cursor/mcp.json',
+    'bash scripts/run_mcp_server.sh',
   ].join('\n')
-  ok(clip === expected, 'copy: clipboard holds all 4 commands verbatim')
+  ok((await clipboard()).replace(/\r\n/g, '\n') === expected, 'copy: local server commands')
   ok(
     await page.evaluate(() => {
       const pre = document.querySelector('.code__pre')
@@ -106,8 +105,8 @@ const browser = await chromium.launch()
     }),
     'copy: code block is its own scroll container',
   )
-  await page.waitForTimeout(2300)
-  ok(!(await btn.textContent()).includes('Copied'), 'copy: label resets after timeout')
+  await page.waitForTimeout(2500)
+  ok((await promptButton.textContent()).includes('Copy prompt'), 'copy: label resets after timeout')
   await ctx.close()
 }
 
