@@ -137,9 +137,21 @@ export function Flagship() {
 }
 
 /* ----------------------------------------------------------- 03 Access -- */
-export function Access() {
-  const commandBlock = ACCESS.mcp.commands.join('\n')
+function CopyBlock({ title, text, label }: { title: string; text: string; label: string }) {
+  return (
+    <div className="code">
+      <div className="code__head">
+        <span className="code__label">{title}</span>
+        <CopyButton text={text} label={label} />
+      </div>
+      <pre className="code__pre" tabIndex={0} aria-label={title}>
+        <code>{text}</code>
+      </pre>
+    </div>
+  )
+}
 
+export function Access() {
   return (
     <section id="access" className="section section--lavender" aria-labelledby="access-title">
       <div className="container">
@@ -174,18 +186,16 @@ export function Access() {
             <h3 className="h3 panel__title">{ACCESS.mcp.title}</h3>
             <p className="panel__intro">{ACCESS.mcp.intro}</p>
 
-            <div className="code">
-              <div className="code__head">
-                <span className="code__label">Terminal</span>
-                <CopyButton text={commandBlock} />
-              </div>
-              {/* Long commands scroll inside this block, never the page. */}
-              <pre className="code__pre" tabIndex={0} aria-label="Setup commands">
-                <code>{commandBlock}</code>
-              </pre>
-            </div>
+            <CopyBlock title="Claude Code or Codex" text={ACCESS.mcp.prompt} label="Copy prompt" />
 
-            <p className="panel__outro">{ACCESS.mcp.outro}</p>
+            <p className="panel__outro">{ACCESS.mcp.remoteHelp}</p>
+            <CopyBlock title="Server URL" text={ACCESS.mcp.remoteUrl} label="Copy URL" />
+
+            <details className="panel__outro">
+              <summary>Run the server locally</summary>
+              <p className="panel__intro">{ACCESS.mcp.localHelp}</p>
+              <CopyBlock title="Terminal" text={ACCESS.mcp.commands.join('\n')} label="Copy commands" />
+            </details>
 
             <div className="panel__links">
               {ACCESS.mcp.links.map((l) => (
