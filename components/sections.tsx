@@ -193,8 +193,8 @@ export function Access() {
               <pre className="code__pre" aria-label="Hosted MCP server URL" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{ACCESS.mcp.remoteUrl}</code></pre>
             </div>
 
-            <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, paste the URL above and save the connector as Biologix.</p>
-            <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Name it Biologix, paste the URL above and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
+            <p className="panel__outro"><strong>Claude.</strong> Open Plugins, then Connectors, and add a custom connector. Choose No sign-in, paste the URL above and save the connector under any name you like.</p>
+            <p className="panel__outro"><strong>ChatGPT on the web.</strong> Open Plugins, select the plus button and choose Add custom MCP server. Choose any name for the plugin, paste the URL above and select No authentication. Review the permissions, create the plugin and install it. Availability depends on your account and workspace.</p>
 
             <p className="panel__outro"><strong>Coding assistants.</strong> Paste this installation prompt into Claude Code or Codex.</p>
             <CopyBlock title="Claude Code or Codex" text={ACCESS.mcp.prompt} label="Copy prompt" />
